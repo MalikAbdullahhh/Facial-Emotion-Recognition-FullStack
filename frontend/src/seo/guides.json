@@ -1,0 +1,339 @@
+{
+  "/how-it-works": {
+    "label": "How it works",
+    "answer": "FER recognises facial emotions in four steps: it grabs a frame from your webcam or photo, finds the face with a Tiny Face Detector, scores seven expressions with a small convolutional neural network (FaceExpressionNet) running in TensorFlow.js, then smooths and charts the probabilities. The repo also contains a Python/TensorFlow model: MobileNetV2 fine-tuned on 25,262 AffectNet-format face images across 8 emotion classes.",
+    "sections": [
+      {
+        "label": "The live pipeline",
+        "h2": "How does real-time emotion detection work in the browser?",
+        "paras": [
+          "Everything in the live demo runs inside your browser tab. There is no server round-trip per frame, which is why it stays fast and private."
+        ],
+        "steps": [
+          [
+            "Capture a frame",
+            "About every 320 ms the app draws the current webcam frame onto a 480-pixel-wide canvas (mirrored, so it matches what you see). For photos it uses the full image."
+          ],
+          [
+            "Detect the face",
+            "A Tiny Face Detector (face-api on TensorFlow.js) looks for a face. Live frames use a 320-pixel input and a 0.45 confidence threshold; still photos get a higher-resolution 608-pixel pass (falling back to 416) so small or distant faces are found."
+          ],
+          [
+            "Score the expression",
+            "The face crop goes to FaceExpressionNet, a compact convolutional neural network that outputs a softmax probability for each of seven expressions: neutral, happy, sad, angry, fearful, disgusted and surprised. Detector and expression model together are about 0.5 MB and are cached after the first visit."
+          ],
+          [
+            "Show and (optionally) save",
+            "Scores are normalised, the top expression and the face box are drawn, and a session timeline updates. Signed-in users can store the label, confidence and time of each reading; frames themselves are never uploaded."
+          ]
+        ]
+      },
+      {
+        "label": "The training pipeline",
+        "h2": "How was the facial emotion recognition model trained?",
+        "paras": [
+          "FER started as a server-side deep learning project. The original model and its scripts are kept in the face-emotion-model folder of the repository, so you can retrain or study it. It is a transfer-learning CNN written in Python with TensorFlow/Keras."
+        ],
+        "table": {
+          "head": [
+            "Setting",
+            "Value (from 2.py)"
+          ],
+          "rows": [
+            [
+              "Base network",
+              "MobileNetV2, ImageNet weights, no top"
+            ],
+            [
+              "Head",
+              "Global average pooling → Dropout 0.4 → Dense(8, softmax)"
+            ],
+            [
+              "Input",
+              "224 × 224 RGB, pixels rescaled to 0–1"
+            ],
+            [
+              "Augmentation",
+              "Rotation 15°, width/height shift 0.12, shear 0.12, zoom 0.12, horizontal flip"
+            ],
+            [
+              "Stage 1",
+              "8 epochs with the base frozen, Adam at 1e-3"
+            ],
+            [
+              "Stage 2",
+              "Unfreeze MobileNetV2 from layer 100, 12 more epochs, Adam at 1e-4"
+            ],
+            [
+              "Loss / balance",
+              "Categorical cross-entropy with balanced class weights"
+            ],
+            [
+              "Callbacks",
+              "Best-checkpoint on val accuracy, early stopping (patience 6), ReduceLROnPlateau (×0.5, patience 3)"
+            ],
+            [
+              "Output",
+              "affectnet_mobilenetv2.h5 (≈25 MB) + labels.json"
+            ]
+          ]
+        }
+      },
+      {
+        "label": "Dataset",
+        "h2": "Which dataset does it use — FER-2013 or AffectNet?",
+        "paras": [
+          "Not FER-2013. The Python model was trained on an AffectNet-format dataset published on Kaggle in YOLO layout (images plus face bounding boxes). The script 1.py crops the largest labelled face in each image and sorts the crops into one folder per class. FER-2013, by contrast, is 48 × 48 grayscale faces in seven classes; the AffectNet set used here is colour, resized to 224 × 224, and adds an eighth class, contempt."
+        ],
+        "table": {
+          "head": [
+            "Split",
+            "Images",
+            "Classes"
+          ],
+          "rows": [
+            [
+              "Train",
+              "17,101",
+              "Anger, Contempt, Disgust, Fear, Happy, Neutral, Sad, Surprise"
+            ],
+            [
+              "Validation",
+              "5,406",
+              "Same 8 classes"
+            ],
+            [
+              "Test",
+              "2,755",
+              "Same 8 classes"
+            ],
+            [
+              "Total",
+              "25,262",
+              "Roughly balanced: 1,616–2,819 training images per class"
+            ]
+          ]
+        }
+      },
+      {
+        "label": "Real-time Python inference",
+        "h2": "How does the Python version make predictions stable?",
+        "paras": [
+          "The webcam script (4.py) and the Flask API (python_api/app.py) detect faces with an OpenCV Haar cascade (minimum face 60 × 60 px), resize the crop to 224 × 224 and run the MobileNetV2 model. Two tricks stop the label from flickering between frames:"
+        ],
+        "list": [
+          "Exponential moving average of the probabilities (alpha 0.35), so one noisy frame can't flip the result.",
+          "Emotion locking: once a confident expression is found it is held for 10 frames before the model may change it.",
+          "The Flask API keeps this smoothing state per client and exposes /health, /predict and /reset endpoints."
+        ]
+      },
+      {
+        "label": "Accuracy",
+        "h2": "How accurate is the emotion recognition model?",
+        "paras": [
+          "The repository does not publish a test-accuracy figure, so this site doesn't quote one. You can measure it yourself: 3.py loads the trained model, runs it on the 2,755-image test split and prints a per-class classification report and confusion matrix. In practice, expression models do best on clear, front-facing faces in even light and struggle with side angles, shadows, glasses glare and subtle expressions — and an expression is not the same thing as a feeling."
+        ]
+      },
+      {
+        "label": "Why two models",
+        "h2": "Why does the live app use TensorFlow.js instead of the Python model?",
+        "paras": [
+          "Running the 25 MB MobileNetV2 model on a server would mean uploading every camera frame. Moving inference into the browser with a 0.5 MB detector + expression network removed that upload entirely, cut the per-frame network delay, and let the site run on Cloudflare Workers with no GPU server. The Python pipeline stays in the repo as the training and research reference."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Is this a CNN-based facial emotion recognition project?",
+        "Yes. Both models are convolutional neural networks: the in-browser FaceExpressionNet, and the Python model built on MobileNetV2 (a CNN pre-trained on ImageNet) with a new 8-class softmax head."
+      ],
+      [
+        "Does it use the FER-2013 dataset?",
+        "No. The Python model was trained on an AffectNet-format dataset from Kaggle (25,262 face images, 8 classes, 224 × 224 colour). The in-browser model is face-api's pre-trained FaceExpressionNet."
+      ],
+      [
+        "Is it written in Python and TensorFlow?",
+        "The training and research pipeline is Python with TensorFlow/Keras, OpenCV and Flask. The live web app is JavaScript: React with TensorFlow.js (via @vladmandic/face-api) for in-browser inference, and an Express + MongoDB API on Cloudflare Workers."
+      ],
+      [
+        "How many emotions does it detect?",
+        "The live app scores seven expressions: happy, sad, angry, surprised, fearful, disgusted and neutral. The Python MobileNetV2 model predicts eight AffectNet classes, adding contempt."
+      ],
+      [
+        "How fast is it?",
+        "The live demo takes a reading roughly every 320 ms — about three per second — on a typical laptop, because both models are small and run locally."
+      ]
+    ]
+  },
+  "/source-code": {
+    "label": "Source code",
+    "answer": "The complete facial emotion recognition source code is on GitHub at MalikAbdullahhh/Facial-Emotion-Recognition-FullStack. It includes the React web app with in-browser TensorFlow.js inference, an Express and MongoDB REST API, the Python/TensorFlow MobileNetV2 training scripts with trained weights, and a Flask prediction API.",
+    "sections": [
+      {
+        "label": "What's in the repo",
+        "h2": "What does the facial emotion recognition repository contain?",
+        "table": {
+          "head": [
+            "Folder",
+            "What it is",
+            "Stack"
+          ],
+          "rows": [
+            [
+              "frontend/",
+              "The web app: live demo, photo analysis, dashboard, history, reports, admin console",
+              "React 19, React Router 7, @vladmandic/face-api (TensorFlow.js), Framer Motion, Recharts"
+            ],
+            [
+              "backend/",
+              "REST API: JWT auth, emotion records, saved image analyses, contact and newsletter",
+              "Node.js, Express, MongoDB (Mongoose), Cloudflare Workers"
+            ],
+            [
+              "face-emotion-model/",
+              "Dataset conversion (1.py), MobileNetV2 training (2.py), evaluation (3.py), webcam test (4.py), trained weights",
+              "Python, TensorFlow/Keras, OpenCV, scikit-learn"
+            ],
+            [
+              "python_api/",
+              "Flask API that serves the trained model with EMA smoothing (/health, /predict, /reset)",
+              "Python, Flask, OpenCV, TensorFlow"
+            ]
+          ]
+        }
+      },
+      {
+        "label": "Run it locally",
+        "h2": "How do I run the emotion detection app locally?",
+        "code": "git clone https://github.com/MalikAbdullahhh/Facial-Emotion-Recognition-FullStack.git\ncd Facial-Emotion-Recognition-FullStack\n\n# 1. API (needs MongoDB, see backend/README_ENV.md)\ncd backend && npm install && npm run dev        # http://localhost:5000\n\n# 2. Web app\ncd ../frontend && npm install && npm start      # http://localhost:3000\n\n# 3. Optional: the Python model API\ncd ../python_api && pip install -r requirements.txt && python app.py   # http://localhost:8000",
+        "after": [
+          "The live camera and photo demo works without the API — the models load from frontend/public/models and run in the browser. The API is only needed for accounts, saved sessions and history."
+        ]
+      },
+      {
+        "label": "Retrain the model",
+        "h2": "How do I retrain the face emotion recognition model?",
+        "steps": [
+          [
+            "Get the data",
+            "Place an AffectNet-format dataset (YOLO layout with train/valid/test images and labels) in face-emotion-model/dataset/."
+          ],
+          [
+            "Convert",
+            "Run python 1.py. It crops the largest labelled face in each image and writes one folder per emotion to data_for_classification/."
+          ],
+          [
+            "Train",
+            "Run python 2.py. It fine-tunes MobileNetV2 in two stages and saves affectnet_mobilenetv2.h5 and labels.json."
+          ],
+          [
+            "Evaluate",
+            "Run python 3.py for a classification report and confusion matrix on the test split, then python 4.py to try it on your webcam."
+          ]
+        ],
+        "after": [
+          "Pinned versions are in face-emotion-model/requirements.txt (TensorFlow 2.11, OpenCV 4.6, scikit-learn 1.2)."
+        ]
+      },
+      {
+        "label": "Reuse",
+        "h2": "Can I use this code for my own project?",
+        "paras": [
+          "You are welcome to read the code, run it and learn from it — many people look for a facial expression recognition project as a reference for coursework or a final-year project. The repository has no open-source licence file, so please credit Abdullah Malik and get in touch before reusing substantial parts in your own product. For a custom build — an emotion-aware feature, a computer-vision prototype or a full web app — Fluxwright takes on client work."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Where is the facial emotion recognition source code?",
+        "On GitHub at github.com/MalikAbdullahhh/Facial-Emotion-Recognition-FullStack. The README covers features, architecture, setup and the model details."
+      ],
+      [
+        "Does the repo include a trained model?",
+        "Yes. face-emotion-model/affectnet_mobilenetv2.h5 is the trained Keras model (about 25 MB) with labels.json, and frontend/public/models holds the in-browser face detector and expression model weights."
+      ],
+      [
+        "Do I need a GPU?",
+        "Not to run the web app — inference runs in the browser. Training the MobileNetV2 model in 2.py is much faster on a GPU (the dataset config points at a Kaggle notebook path), but it will run on a CPU."
+      ],
+      [
+        "Is it free to use?",
+        "The live demo is free with no sign-up. The code is public to read and run; there's no licence file yet, so ask before reusing large parts commercially."
+      ]
+    ]
+  },
+  "/use-cases": {
+    "label": "Use cases",
+    "answer": "Facial emotion recognition is useful wherever you want a quick, consent-based read of facial expressions: UX research, presentation practice, teaching how computer vision works, personal reflection, and as a reference project for developers and students. FER runs in the browser, so it suits settings where camera video must not leave the device. It should not be used to judge, hire or surveil people.",
+    "sections": [
+      {
+        "label": "Where it helps",
+        "h2": "What can a facial emotion recognition app be used for?",
+        "steps": [
+          [
+            "UX and product research",
+            "Run the live mode during a prototype walkthrough (with the tester's consent) and look at where expressions shift on the session timeline — a prompt for follow-up questions, not a score."
+          ],
+          [
+            "Presentation and interview practice",
+            "Rehearse a talk or pitch and check whether your face matches your words. The dashboard shows how your readings change over 24 hours, 7 days or all time."
+          ],
+          [
+            "Classrooms and workshops",
+            "Show students how face detection and expression classification work, live, without sending anyone's face to a server. The How it works page and the source code make it a complete teaching example."
+          ],
+          [
+            "Personal reflection",
+            "Notice how your expressions vary across a week. Treat it as a mirror, never a diagnosis."
+          ],
+          [
+            "Photo analysis",
+            "Try a single photo on the home page, or sign in to drop, paste or link up to twelve photos at once, get all seven expression scores per face and export a PNG report."
+          ],
+          [
+            "Developer and student reference",
+            "Study a full-stack computer-vision project end to end: in-browser TensorFlow.js inference, a REST API with auth, and a Python MobileNetV2 training pipeline."
+          ]
+        ]
+      },
+      {
+        "label": "Where it doesn't belong",
+        "h2": "When should emotion detection not be used?",
+        "paras": [
+          "Facial expressions are not the same as feelings, and people express emotion differently across cultures, ages and contexts. FER is built for curiosity and consent, not judgement."
+        ],
+        "list": [
+          "Not for hiring, grading, credit, insurance or any decision about a person.",
+          "Not for surveillance or monitoring people without their knowledge.",
+          "Not a lie detector and not a medical or mental-health tool.",
+          "Not for identifying who someone is — FER classifies expressions, it does not recognise identities."
+        ]
+      },
+      {
+        "label": "Privacy",
+        "h2": "Why does on-device processing matter for these use cases?",
+        "paras": [
+          "Because the detector and expression model run in your browser with TensorFlow.js, camera frames are analysed in memory and discarded. Nothing is stored unless you sign in, and even then only the label, confidence and time of each reading are kept, plus any photo you explicitly choose to save."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Can I use FER for user research?",
+        "Yes, with participants' informed consent. Use the readings as a conversation starter about moments in a session, not as a measurement of how someone felt."
+      ],
+      [
+        "Is it suitable for a school or university project?",
+        "It works well as a live demonstration and as a reference codebase. Credit the author if you build on it."
+      ],
+      [
+        "Can it analyse group photos?",
+        "Each analysis reads one face — the most confident detection in the frame or photo. For several people, crop or upload separate photos."
+      ],
+      [
+        "Can I build a custom emotion recognition feature for my product?",
+        "Fluxwright, the studio behind FER, builds AI and computer-vision features and full web apps. Get in touch through the contact page or fluxwright.co."
+      ]
+    ]
+  }
+}

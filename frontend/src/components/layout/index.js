@@ -73,6 +73,7 @@ export function RequireAuth({ children, role }) {
 /* ── Public site ──────────────────────────────────────────── */
 const SITE_LINKS = [
   { to: '/product', label: 'Product' },
+  { to: '/how-it-works', label: 'How it works' },
   { to: '/expressions', label: 'Expressions' },
   { to: '/privacy', label: 'Privacy' },
   { to: '/about', label: 'About' },
@@ -208,11 +209,18 @@ function SiteFooter() {
               <Link to="/privacy">Privacy</Link>
             </div>
             <div>
+              <h4>Learn</h4>
+              <Link to="/how-it-works">How it works</Link>
+              <Link to="/source-code">Source code</Link>
+              <Link to="/use-cases">Use cases</Link>
+            </div>
+            <div>
               <h4>Company</h4>
               <Link to="/about">About</Link>
               <Link to="/contact">Contact</Link>
               <a href="mailto:malikabdullah0120@gmail.com">Email</a>
-              <a href="https://github.com/MalikAbdullahhh/Facial-Emotion-Recognition-FullStack" target="_blank" rel="noopener noreferrer">Source code</a>
+              <a href="https://github.com/MalikAbdullahhh/Facial-Emotion-Recognition-FullStack" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.fluxwright.co/projects/facial-emotion-recognition" target="_blank" rel="noopener noreferrer">Case study</a>
             </div>
             <div>
               <h4>Account</h4>
@@ -222,7 +230,7 @@ function SiteFooter() {
         </div>
         <div className="site-foot__bottom">
           <span>© {new Date().getFullYear()} FER</span>
-          <span>Built by <a href="https://abdullahmalik.work" target="_blank" rel="noopener">Abdullah Malik</a> at <a href="https://www.fluxwright.co" target="_blank" rel="noopener">Fluxwright</a></span>
+          <span>Built by <a href="https://www.fluxwright.co" target="_blank" rel="noopener noreferrer">Fluxwright</a> · Founder <a href="https://abdullahmalik.work" target="_blank" rel="noopener noreferrer">Abdullah Malik</a></span>
         </div>
       </div>
     </footer>

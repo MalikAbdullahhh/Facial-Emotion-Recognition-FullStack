@@ -4,6 +4,8 @@
 
 **▶ Live demo: [facial-emotion-recognition.fluxwright.co](https://facial-emotion-recognition.fluxwright.co)** — no sign-up needed to try it on your face.
 
+**Guides:** [How it works](https://facial-emotion-recognition.fluxwright.co/how-it-works) · [Source code walkthrough](https://facial-emotion-recognition.fluxwright.co/source-code) · [Use cases](https://facial-emotion-recognition.fluxwright.co/use-cases) · [Fluxwright case study](https://www.fluxwright.co/projects/facial-emotion-recognition)
+
 [![FER facial emotion recognition web app reading a facial expression live](docs/fer-facial-emotion-recognition-web-app.jpg)](https://facial-emotion-recognition.fluxwright.co)
 
 FER (facial expression recognition) is a deep learning emotion detection web app: a face emotion recognition model finds your face and scores **happy, sad, angry, surprised, fearful, disgusted and neutral** about three times a second. Inference runs on-device with TensorFlow.js, so camera frames are never uploaded. Signed-in users get a dashboard, saved sessions, photo history and report export. The repo also contains the original **Python training pipeline: a MobileNetV2 model fine-tuned on an AffectNet-format dataset** and a Flask prediction API.
@@ -32,13 +34,26 @@ FER (facial expression recognition) is a deep learning emotion detection web app
 
 FER started as a server-side model, and that code is kept in the repo for anyone looking for a **facial emotion recognition model to train**:
 
-- **Architecture:** MobileNetV2 (ImageNet weights) with a global-average-pooling + dense head, trained with TensorFlow/Keras.
-- **Data:** an AffectNet-format dataset (YOLO layout, converted to class folders by `face-emotion-model/1.py`) with **8 classes**: Anger, Contempt, Disgust, Fear, Happy, Neutral, Sad, Surprise.
-- **Training (`2.py`):** 224×224 RGB input, augmentation (rotation, shift, shear, zoom, flips), class weights, 8 epochs with a frozen base and then 12 fine-tuning epochs, early stopping on validation accuracy.
+- **Architecture:** a transfer-learning CNN — MobileNetV2 (ImageNet weights) with global average pooling → Dropout 0.4 → Dense(8, softmax), trained with TensorFlow/Keras.
+- **Data:** an AffectNet-format dataset from Kaggle (YOLO layout, converted to class folders by `face-emotion-model/1.py`, which crops the largest labelled face) with **8 classes**: Anger, Contempt, Disgust, Fear, Happy, Neutral, Sad, Surprise. It is **not FER-2013** (48×48 grayscale, 7 classes); these are colour crops resized to 224×224.
+
+  | Split | Images |
+  | --- | --- |
+  | Train | 17,101 |
+  | Validation | 5,406 |
+  | Test | 2,755 |
+  | **Total** | **25,262** (1,616–2,819 training images per class) |
+
+- **Training (`2.py`):** 224×224 RGB input rescaled to 0–1; augmentation (rotation 15°, shift/shear/zoom 0.12, horizontal flip); balanced class weights; stage 1 = 8 epochs with the base frozen (Adam 1e-3); stage 2 = unfreeze from layer 100 and fine-tune 12 more epochs (Adam 1e-4); best-checkpoint on val accuracy, early stopping (patience 6), ReduceLROnPlateau (×0.5, patience 3).
+- **Evaluation (`3.py`):** classification report and confusion matrix on the test split. No accuracy figure is published in this repo — run `3.py` to measure it.
 - **Inference (`3.py`, `4.py`, `python_api/app.py`):** OpenCV Haar-cascade face detection, EMA smoothing and "emotion locking" for stable real-time predictions; Flask endpoints `/health`, `/predict`, `/reset` (see [`python_api/README.md`](python_api/README.md)).
 - Trained weights: `affectnet_mobilenetv2.h5` and `labels.json`.
 
 The live web app moved inference into the browser for privacy and speed (no network round-trip per frame).
+
+## Use cases
+
+UX research (with consent), presentation and interview practice, teaching how face detection and expression classification work, personal reflection, photo analysis, and as a reference full-stack computer-vision project. **Not** for hiring, grading, surveillance, lie detection, medical use or identifying people — expressions are not feelings. More on the [use cases page](https://facial-emotion-recognition.fluxwright.co/use-cases).
 
 ## Tech stack
 
@@ -86,6 +101,15 @@ Two small neural networks run in the browser with TensorFlow.js (via face-api): 
 **Which emotions can it detect?**
 Happy, sad, angry, surprised, fearful, disgusted and neutral. The original Python model (MobileNetV2) uses 8 AffectNet classes, adding contempt.
 
+**Is this a CNN / deep learning emotion recognition project?**
+Yes. Both models are convolutional neural networks: the in-browser FaceExpressionNet and the Python MobileNetV2 transfer-learning model.
+
+**Does it use the FER-2013 dataset?**
+No. The Python model was trained on an AffectNet-format dataset from Kaggle (25,262 images, 8 classes, 224×224 colour). The in-browser model is face-api's pre-trained FaceExpressionNet.
+
+**Is it written in Python and TensorFlow?**
+The training pipeline is Python + TensorFlow/Keras, OpenCV and Flask. The live web app is React + TensorFlow.js, with an Express/MongoDB API.
+
 **Is the source code available?**
 Yes — this repository contains the complete project: React frontend, Express/MongoDB API, the MobileNetV2 training scripts and the Flask model API.
 
@@ -100,7 +124,7 @@ You can study the code and the live demo freely. Please credit the author and ge
 
 ## Author
 
-Built by **[Abdullah Malik](https://abdullahmalik.work)** · **[Fluxwright](https://www.fluxwright.co)** — AI agents, web apps and product design.
+Built by **[Fluxwright](https://www.fluxwright.co)** · Founder **[Abdullah Malik](https://abdullahmalik.work)** — AI agents, web apps and product design. Read the [Fluxwright case study](https://www.fluxwright.co/projects/facial-emotion-recognition).
 [GitHub](https://github.com/MalikAbdullahhh) · [LinkedIn](https://www.linkedin.com/in/abdullahmalik7/)
 
 If this project helped you, consider starring the repo.

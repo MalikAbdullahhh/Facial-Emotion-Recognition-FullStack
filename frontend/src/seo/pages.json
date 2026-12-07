@@ -44,6 +44,27 @@
       "lead": "FER is a facial emotion recognition web app that reads seven expressions from your camera or photos — live, in the browser. Not a single frame is uploaded.",
       "priority": "1.0"
     },
+    "/how-it-works": {
+      "title": "How Facial Emotion Recognition Works: Model & Dataset · FER",
+      "description": "How FER's facial emotion recognition works: face detection, CNN expression model, MobileNetV2 training on 25,262 AffectNet images, and real-time inference.",
+      "h1": "How facial emotion recognition works",
+      "lead": "From camera frame to seven expression scores in about a third of a second — the pipeline, the deep learning model, the dataset and the honest limits.",
+      "priority": "0.9"
+    },
+    "/source-code": {
+      "title": "Facial Emotion Recognition Source Code (React, Python) · FER",
+      "description": "Get the facial emotion recognition source code on GitHub: React + TensorFlow.js web app, Express API, and a Python MobileNetV2 training pipeline with weights.",
+      "h1": "Facial emotion recognition source code",
+      "lead": "The whole project is on GitHub — web app, API, training scripts and trained weights. Here's what's in it and how to run it.",
+      "priority": "0.9"
+    },
+    "/use-cases": {
+      "title": "Emotion Detection Use Cases (and Where Not to Use It) · FER",
+      "description": "Practical use cases for a facial emotion detection web app — UX research, presentation practice, teaching, reflection — and where it should never be used.",
+      "h1": "Emotion detection use cases",
+      "lead": "Where an in-browser facial emotion recognition app genuinely helps, and where it doesn't belong.",
+      "priority": "0.8"
+    },
     "/product": {
       "title": "Emotion Detection App Features: Live, Photo, Reports · FER",
       "description": "FER's emotion detection app: live webcam sessions, photo batches, a dashboard of readings over time, history and PNG reports — all running on your device.",

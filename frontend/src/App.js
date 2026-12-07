@@ -13,6 +13,7 @@ import Expressions from './pages/Expressions';
 import Privacy from './pages/Privacy';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import Guide from './pages/Guide';
 import NotFound from './pages/NotFound';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
@@ -64,6 +65,9 @@ function AnimatedRoutes() {
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/how-it-works" element={<Guide key="how" route="/how-it-works" />} />
+              <Route path="/source-code" element={<Guide key="src" route="/source-code" />} />
+              <Route path="/use-cases" element={<Guide key="uses" route="/use-cases" />} />
               <Route path="*" element={<NotFound />} />
             </Route>
             <Route element={<AuthGroup />}>

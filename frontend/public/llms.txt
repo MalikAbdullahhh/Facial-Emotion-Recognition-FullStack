@@ -8,11 +8,16 @@
 - Accounts: signed-in users get a dashboard, saved live sessions, photo history (up to twelve photos per batch) and PNG report export. Only labels, confidence scores and timestamps are stored for live readings.
 - Stack: React 19 frontend and an Express + MongoDB API, both on Cloudflare Workers.
 - Original model (in the repo): MobileNetV2 transfer learning on an AffectNet-format dataset (8 classes: anger, contempt, disgust, fear, happy, neutral, sad, surprise; 224×224 input), trained with TensorFlow/Keras and served by a Flask API with OpenCV Haar-cascade face detection.
-- Source code: https://github.com/MalikAbdullahhh/Facial-Emotion-Recognition-FullStack
+- Training data: 25,262 face images from an AffectNet-format Kaggle dataset (17,101 train / 5,406 validation / 2,755 test). It does not use FER-2013. Training: 8 epochs with a frozen MobileNetV2 base (Adam 1e-3), then 12 fine-tuning epochs from layer 100 (Adam 1e-4), class weights, augmentation. No test accuracy is published; 3.py prints a classification report and confusion matrix.
+- Real-time Python inference: EMA smoothing (alpha 0.35) and 10-frame emotion locking to stop flicker.
+- Source code: https://github.com/MalikAbdullahhh/Facial-Emotion-Recognition-FullStack (no licence file yet — ask before substantial reuse)
 
 ## Pages
 
 - [Home and live demo](https://facial-emotion-recognition.fluxwright.co/): try facial emotion recognition on your camera or a photo; FAQ.
+- [How it works](https://facial-emotion-recognition.fluxwright.co/how-it-works): the face detection → CNN expression model pipeline, MobileNetV2 training settings, the AffectNet dataset split, accuracy notes.
+- [Source code](https://facial-emotion-recognition.fluxwright.co/source-code): what's in the GitHub repo, how to run it locally and how to retrain the model.
+- [Use cases](https://facial-emotion-recognition.fluxwright.co/use-cases): where emotion detection helps (UX research, practice, teaching) and where it should not be used.
 - [Product](https://facial-emotion-recognition.fluxwright.co/product): live sessions, photo batches, dashboard, history, reports, admin console.
 - [Expressions](https://facial-emotion-recognition.fluxwright.co/expressions): the seven expressions and the facial action units behind each.
 - [Privacy](https://facial-emotion-recognition.fluxwright.co/privacy): what runs on-device and what is stored.
@@ -22,4 +27,5 @@
 ## About
 
 - Built by [Abdullah Malik](https://abdullahmalik.work) — full-stack and AI developer ([GitHub](https://github.com/MalikAbdullahhh), [LinkedIn](https://www.linkedin.com/in/abdullahmalik7/)).
-- Published by [Fluxwright](https://www.fluxwright.co), a digital studio for AI agents, automation, websites, web and mobile apps.
+- Published by [Fluxwright](https://www.fluxwright.co), a digital studio for AI agents, automation, websites, web and mobile apps. Abdullah Malik is its founder.
+- Fluxwright case study: https://www.fluxwright.co/projects/facial-emotion-recognition

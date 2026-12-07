@@ -11,6 +11,8 @@
 const fs = require('fs');
 const path = require('path');
 const SEO = require('../src/seo/pages.json');
+const GUIDES = require('../src/seo/guides.json');
+const CASE_STUDY = 'https://www.fluxwright.co/projects/facial-emotion-recognition';
 
 const BUILD = path.join(__dirname, '..', 'build');
 const template = fs.readFileSync(path.join(BUILD, 'index.html'), 'utf8');
@@ -83,6 +85,7 @@ function jsonLd(route, page) {
         creator: { '@id': PERSON['@id'] },
         publisher: { '@id': ORG['@id'] },
         isAccessibleForFree: true,
+        subjectOf: { '@type': 'CreativeWork', name: 'Facial Emotion Recognition — Fluxwright case study', url: CASE_STUDY },
       },
       {
         '@type': 'SoftwareSourceCode',
@@ -99,6 +102,53 @@ function jsonLd(route, page) {
         mainEntity: SEO.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
       },
     );
+  } else if (GUIDES[route]) {
+    const g = GUIDES[route];
+    const isArticle = route !== '/use-cases';
+    graph.push(
+      {
+        '@type': isArticle ? ['WebPage', 'TechArticle'] : 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: page.title,
+        headline: page.h1,
+        description: page.description,
+        abstract: g.answer,
+        inLanguage: 'en',
+        image: OG_IMAGE,
+        dateModified: today,
+        isPartOf: { '@id': `${SEO.site}/#website` },
+        about: { '@type': 'Thing', name: 'Facial emotion recognition' },
+        author: { '@id': PERSON['@id'] },
+        publisher: { '@id': ORG['@id'] },
+        mainEntityOfPage: url,
+        relatedLink: [SEO.repo, CASE_STUDY],
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'FER', item: `${SEO.site}/` },
+          { '@type': 'ListItem', position: 2, name: page.h1, item: url },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      },
+    );
+    if (route === '/source-code') {
+      graph.push({
+        '@type': 'SoftwareSourceCode',
+        name: 'Facial-Emotion-Recognition-FullStack',
+        description: g.answer,
+        codeRepository: SEO.repo,
+        programmingLanguage: ['JavaScript', 'Python'],
+        runtimePlatform: ['Web browser (TensorFlow.js)', 'Node.js / Cloudflare Workers', 'Python 3 (TensorFlow / Keras, Flask)'],
+        author: { '@id': PERSON['@id'] },
+        publisher: { '@id': ORG['@id'] },
+      });
+    }
   } else {
     graph.push(
       {
@@ -168,12 +218,31 @@ function body(route, page) {
       '<h2>Frequently asked questions</h2>',
       SEO.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join(''),
     );
+  } else if (GUIDES[route]) {
+    const g = GUIDES[route];
+    parts.push(`<p>${esc(g.answer)}</p>`);
+    for (const sec of g.sections) {
+      parts.push(`<h2>${esc(sec.h2)}</h2>`);
+      (sec.paras || []).forEach((p) => parts.push(`<p>${esc(p)}</p>`));
+      if (sec.code) parts.push(`<pre><code>${esc(sec.code)}</code></pre>`);
+      if (sec.steps) parts.push(`<ol>${sec.steps.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>`);
+      (sec.after || []).forEach((p) => parts.push(`<p>${esc(p)}</p>`));
+      if (sec.list) parts.push(`<ul>${sec.list.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`);
+      if (sec.table) {
+        parts.push(
+          `<table><thead><tr>${sec.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>` +
+            sec.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') +
+            '</tbody></table>',
+        );
+      }
+    }
+    parts.push('<h2>Questions people ask</h2>', g.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join(''));
   } else {
     parts.push(`<p>${esc(SEO.intro)}</p>`);
   }
   parts.push(
     `<nav aria-label="Pages"><ul>${NAV}<li><a href="${SEO.repo}">Source code on GitHub</a></li></ul></nav>`,
-    '<p>Built by <a href="https://abdullahmalik.work">Abdullah Malik</a> at <a href="https://www.fluxwright.co">Fluxwright</a>.</p>',
+    `<p>Built by <a href="https://www.fluxwright.co">Fluxwright</a> · Founder <a href="https://abdullahmalik.work">Abdullah Malik</a> · <a href="${CASE_STUDY}">Fluxwright case study</a></p>`,
   );
   return `<div class="seo-static">${parts.join('\n')}</div>`;
 }

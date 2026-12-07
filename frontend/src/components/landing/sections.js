@@ -402,6 +402,7 @@ export function Uses() {
           <p className="label">Where it helps</p>
           <SplitReveal className="h-xl" text="Built for curiosity, not surveillance." muted={[3, 4]} />
           <p className="uses__note">Facial expressions aren’t the same as feelings. People show emotion differently across cultures and contexts — treat every result as a prompt to reflect, never a verdict about a person.</p>
+          <p className="faqs__links"><Link to="/use-cases">More use cases, and where not to use it <FiArrowRight /></Link></p>
         </div>
         <ul className="uses__list" ref={listRef} onMouseMove={(e) => { const r = listRef.current.getBoundingClientRect(); setPos({ x: e.clientX - r.left, y: e.clientY - r.top }); }} onMouseLeave={() => setHover(-1)}>
           {USES.map((u, i) => (
@@ -437,7 +438,9 @@ export function Faq() {
           <p className="faqs__intro">{SEO.intro}</p>
           <p className="faqs__links">
             <a href={SEO.repo} target="_blank" rel="noopener noreferrer">Source code on GitHub <FiArrowUpRight /></a>
-            <Link to="/about">How the model evolved <FiArrowRight /></Link>
+            <Link to="/how-it-works">How the model works <FiArrowRight /></Link>
+            <Link to="/use-cases">Use cases <FiArrowRight /></Link>
+            <Link to="/about">How the project evolved <FiArrowRight /></Link>
           </p>
         </div>
         <div className="faqs__list">
