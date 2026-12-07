@@ -1,3 +1,30 @@
-# https://www.robotstxt.org/robotstxt.html
+# FER — Facial Emotion Recognition · https://facial-emotion-recognition.fluxwright.co
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /dashboard
+Disallow: /emotion-detection
+Disallow: /image-analyses
+Disallow: /profile
+Disallow: /admin
+
+# AI search and answer engines are welcome
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
+Allow: /
+Disallow: /dashboard
+Disallow: /emotion-detection
+Disallow: /image-analyses
+Disallow: /profile
+Disallow: /admin
+
+Sitemap: https://facial-emotion-recognition.fluxwright.co/sitemap.xml

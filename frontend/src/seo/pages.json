@@ -1,0 +1,83 @@
+{
+  "site": "https://facial-emotion-recognition.fluxwright.co",
+  "repo": "https://github.com/MalikAbdullahhh/Facial-Emotion-Recognition-FullStack",
+  "intro": "FER is a facial emotion recognition web app built by Abdullah Malik at Fluxwright. It detects seven facial expressions — happy, sad, angry, surprised, fearful, disgusted and neutral — from your webcam or a photo in real time. The face emotion recognition model runs in your browser with TensorFlow.js, so no camera frame is ever uploaded, and the full source code is on GitHub.",
+  "faq": [
+    [
+      "What is FER?",
+      "FER is a free facial emotion recognition web app built by Abdullah Malik at Fluxwright. It reads seven facial expressions from a live webcam feed or an uploaded photo, in real time, directly in the browser, and lets signed-in users save sessions, review photo history and export reports."
+    ],
+    [
+      "How does the face emotion recognition model work?",
+      "Two small neural networks run in the browser with TensorFlow.js (via face-api): a Tiny Face Detector finds each face, then FaceExpressionNet scores seven expressions for that face. Together they are about 0.5 MB, give roughly three readings per second, and are cached by the browser after the first visit."
+    ],
+    [
+      "Which emotions can it detect?",
+      "Seven facial expressions: happy, sad, angry, surprised, fearful, disgusted and neutral. Every reading shows a probability for all seven, not just the top label."
+    ],
+    [
+      "Is the source code available?",
+      "Yes. The full-stack source code is on GitHub at MalikAbdullahhh/Facial-Emotion-Recognition-FullStack: a React frontend, an Express and MongoDB API running on Cloudflare Workers, and the original Python training pipeline — a MobileNetV2 classifier fine-tuned on an AffectNet-format dataset (8 classes, 224×224 input) served by a Flask API."
+    ],
+    [
+      "Is my camera feed uploaded anywhere?",
+      "No. The detector and expression model run inside your browser tab. Frames are analysed in memory and discarded — they never reach a server. If you sign in, only the expression label, confidence and time of each live reading are stored, plus any photo you explicitly choose to save."
+    ],
+    [
+      "How accurate is real-time emotion detection?",
+      "It is reliable for clear, front-facing faces in good light, and less so with strong shadows, side angles, glasses glare or partly hidden faces. Facial expressions are not the same as feelings, so treat every result as a probability, not a verdict about a person."
+    ],
+    [
+      "Do I need an account to try it?",
+      "No. The live demo on the home page works without an account — allow camera access or drop in a photo. A free account adds a dashboard, saved sessions, photo history and PNG report export."
+    ],
+    [
+      "Who built this facial emotion recognition project?",
+      "FER was designed and built end to end by Abdullah Malik, a full-stack and AI developer, at Fluxwright, a digital studio for AI, web and mobile products."
+    ]
+  ],
+  "pages": {
+    "/": {
+      "title": "Facial Emotion Recognition Web App + Source Code · FER",
+      "description": "Free facial emotion recognition web app: detect 7 emotions from your webcam or photos in real time, in your browser. Source code on GitHub. By Abdullah Malik.",
+      "h1": "Facial emotion recognition",
+      "lead": "FER is a facial emotion recognition web app that reads seven expressions from your camera or photos — live, in the browser. Not a single frame is uploaded.",
+      "priority": "1.0"
+    },
+    "/product": {
+      "title": "Emotion Detection App Features: Live, Photo, Reports · FER",
+      "description": "FER's emotion detection app: live webcam sessions, photo batches, a dashboard of readings over time, history and PNG reports — all running on your device.",
+      "h1": "Everything you need to read expressions. Nothing you don’t.",
+      "lead": "Live camera sessions, photo batches, a dashboard that turns readings into trends, and reports you can share — all running on your device.",
+      "priority": "0.8"
+    },
+    "/expressions": {
+      "title": "7 Facial Expressions the Emotion Model Detects · FER",
+      "description": "The 7 facial expressions FER's emotion recognition model detects — happy, sad, angry, surprised, fear, disgust, neutral — and the muscles behind each.",
+      "h1": "Seven expressions. Dozens of muscles. One quick read.",
+      "lead": "FER scores the seven expressions recognised across cultures in emotion research. Each one is a pattern of facial action units — here’s what the model is actually looking at.",
+      "priority": "0.8"
+    },
+    "/privacy": {
+      "title": "Private Facial Emotion Detection, On-Device · FER",
+      "description": "How FER keeps facial emotion detection private: the expression model runs in your browser, camera frames are never uploaded, and you decide what is saved.",
+      "h1": "Your face never leaves the tab.",
+      "lead": "FER was designed around one constraint: no camera frame, ever, goes to a server. Here’s exactly what runs where, and what — if anything — is kept.",
+      "priority": "0.6"
+    },
+    "/about": {
+      "title": "About the Facial Emotion Recognition Project · FER",
+      "description": "How FER went from a MobileNetV2 model trained on AffectNet with a Python API to in-browser emotion recognition with TensorFlow.js. Built by Abdullah Malik.",
+      "h1": "A lab project with one firm rule: faces stay on the device.",
+      "lead": "FER began as research into facial expression recognition. Along the way it became clear the most useful thing to build wasn’t a more accurate model — it was one people could trust with their camera.",
+      "priority": "0.7"
+    },
+    "/contact": {
+      "title": "Contact · FER Facial Emotion Recognition",
+      "description": "Questions, bug reports, research ideas or collaborations about FER, the in-browser facial emotion recognition app by Abdullah Malik at Fluxwright.",
+      "h1": "Talk to the person who built it.",
+      "lead": "Questions, bugs, research ideas or collaborations — every message gets read, and replies usually go out within two working days.",
+      "priority": "0.5"
+    }
+  }
+}

@@ -1,9 +1,26 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { getUser } from './auth';
+import SEO from '../seo/pages.json';
 
+const setMeta = (selector, attr, value) => {
+  const el = document.head.querySelector(selector);
+  if (el && value) el.setAttribute(attr, value);
+};
+
+/** Sets the document title, plus description and canonical for public marketing routes. */
 export const useDocTitle = (title) => {
   useEffect(() => {
-    document.title = title ? `${title} · FER` : 'FER — Facial expression recognition in your browser';
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    const page = SEO.pages[path];
+    document.title = page ? page.title : title ? `${title} · FER` : SEO.pages['/'].title;
+    const url = `${SEO.site}${path === '/' ? '/' : path}`;
+    setMeta('link[rel="canonical"]', 'href', url);
+    setMeta('meta[property="og:url"]', 'content', url);
+    if (page) {
+      setMeta('meta[name="description"]', 'content', page.description);
+      setMeta('meta[property="og:title"]', 'content', page.title);
+      setMeta('meta[property="og:description"]', 'content', page.description);
+    }
   }, [title]);
 };
 

@@ -82,15 +82,15 @@ export default function About() {
       <section className="section-tight" id="team">
         <div className="container founder">
           <motion.div className="founder__img" initial={{ clipPath: 'inset(12% 12% 12% 12% round 28px)', opacity: 0.4 }} whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 28px)', opacity: 1 }} viewport={{ once: true, margin: '0px 0px -15% 0px' }} transition={{ duration: 1.2, ease: EASE }}>
-            <img src={abdullah} alt="Malik Abdullah" loading="lazy" />
+            <img src={abdullah} alt="Abdullah Malik, developer of the FER facial emotion recognition app" loading="lazy" />
           </motion.div>
           <div className="founder__body">
             <p className="label">Built by</p>
-            <SplitReveal className="h-xl" text="Malik Abdullah" />
+            <SplitReveal className="h-xl" text="Abdullah Malik" />
             <p className="founder__role">Machine learning, engineering & design</p>
-            <p className="founder__bio">Malik trained the original expression classifier, designed the on-device pipeline, and built FER end to end — the model integration, the API, the dashboards and the reporting flow.</p>
+            <p className="founder__bio">Abdullah trained the original expression classifier, designed the on-device pipeline, and built FER end to end — the model integration, the API, the dashboards and the reporting flow.</p>
             <Magnetic strength={0.25}>
-              <a href="https://abdullah-malik-portfolio.fluxwright.co" target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-lg">View portfolio <FiArrowUpRight /></a>
+              <a href="https://abdullahmalik.work" target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-lg">View portfolio <FiArrowUpRight /></a>
             </Magnetic>
           </div>
         </div>

@@ -1,0 +1,25 @@
+# FER — Facial Emotion Recognition
+
+> FER is a free facial emotion recognition web app built by Abdullah Malik at Fluxwright. It detects seven facial expressions from a webcam or photo in real time, entirely in the browser, and its full-stack source code is public on GitHub.
+
+- What it is: a real-time emotion detection web app (React single-page app) with a live demo that works without an account.
+- Expressions: happy, sad, angry, surprised, fearful, disgusted, neutral — every reading gives a probability for all seven.
+- How it works: two TensorFlow.js networks via face-api run in the browser — a Tiny Face Detector finds the face and FaceExpressionNet scores seven expressions (about 0.5 MB in total, roughly three readings per second). No camera frame is uploaded.
+- Accounts: signed-in users get a dashboard, saved live sessions, photo history (up to twelve photos per batch) and PNG report export. Only labels, confidence scores and timestamps are stored for live readings.
+- Stack: React 19 frontend and an Express + MongoDB API, both on Cloudflare Workers.
+- Original model (in the repo): MobileNetV2 transfer learning on an AffectNet-format dataset (8 classes: anger, contempt, disgust, fear, happy, neutral, sad, surprise; 224×224 input), trained with TensorFlow/Keras and served by a Flask API with OpenCV Haar-cascade face detection.
+- Source code: https://github.com/MalikAbdullahhh/Facial-Emotion-Recognition-FullStack
+
+## Pages
+
+- [Home and live demo](https://facial-emotion-recognition.fluxwright.co/): try facial emotion recognition on your camera or a photo; FAQ.
+- [Product](https://facial-emotion-recognition.fluxwright.co/product): live sessions, photo batches, dashboard, history, reports, admin console.
+- [Expressions](https://facial-emotion-recognition.fluxwright.co/expressions): the seven expressions and the facial action units behind each.
+- [Privacy](https://facial-emotion-recognition.fluxwright.co/privacy): what runs on-device and what is stored.
+- [About](https://facial-emotion-recognition.fluxwright.co/about): how the project moved from a server-side MobileNetV2 model to in-browser inference.
+- [Contact](https://facial-emotion-recognition.fluxwright.co/contact)
+
+## About
+
+- Built by [Abdullah Malik](https://abdullahmalik.work) — full-stack and AI developer ([GitHub](https://github.com/MalikAbdullahhh), [LinkedIn](https://www.linkedin.com/in/abdullahmalik7/)).
+- Published by [Fluxwright](https://www.fluxwright.co), a digital studio for AI agents, automation, websites, web and mobile apps.

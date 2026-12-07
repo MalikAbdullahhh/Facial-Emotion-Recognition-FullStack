@@ -197,7 +197,7 @@ function SiteFooter() {
         <div className="site-foot__top">
           <div className="site-foot__brand">
             <Logo />
-            <p>Facial expression recognition that runs entirely in your browser. Designed and built in Lahore.</p>
+            <p>Facial emotion recognition that runs entirely in your browser. Designed and built in Lahore.</p>
             <Updates />
           </div>
           <div className="site-foot__cols">
@@ -212,6 +212,7 @@ function SiteFooter() {
               <Link to="/about">About</Link>
               <Link to="/contact">Contact</Link>
               <a href="mailto:malikabdullah0120@gmail.com">Email</a>
+              <a href="https://github.com/MalikAbdullahhh/Facial-Emotion-Recognition-FullStack" target="_blank" rel="noopener noreferrer">Source code</a>
             </div>
             <div>
               <h4>Account</h4>
@@ -221,7 +222,7 @@ function SiteFooter() {
         </div>
         <div className="site-foot__bottom">
           <span>© {new Date().getFullYear()} FER</span>
-          <span>Designed and built by Malik Abdullah</span>
+          <span>Built by <a href="https://abdullahmalik.work" target="_blank" rel="noopener">Abdullah Malik</a> at <a href="https://www.fluxwright.co" target="_blank" rel="noopener">Fluxwright</a></span>
         </div>
       </div>
     </footer>

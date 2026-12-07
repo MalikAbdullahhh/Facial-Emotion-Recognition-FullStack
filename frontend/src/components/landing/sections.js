@@ -7,6 +7,7 @@ import useFaceCamera, { analyseImage } from '../../lib/useFaceCamera';
 import { EmotionBars, FaceBox, LogoMark } from '../ui';
 import PointFace, { ACTION_UNITS } from '../fx/PointFace';
 import { CountUp, EASE, Magnetic, scrollToEl, SplitReveal } from '../fx';
+import SEO from '../../seo/pages.json';
 import '../../pages/Home.css';
 
 export function MoreLink({ to, label, dark = false }) {
@@ -420,6 +421,33 @@ export function Uses() {
             )}
           </AnimatePresence>
         </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ── FAQ (mirrors the FAQPage JSON-LD in public/index.html) ── */
+export function Faq() {
+  return (
+    <section className="faqs section-tight" id="faq">
+      <div className="container uses__grid">
+        <div className="uses__head">
+          <p className="label">FAQ</p>
+          <h2 className="h-xl">Facial emotion recognition, answered.</h2>
+          <p className="faqs__intro">{SEO.intro}</p>
+          <p className="faqs__links">
+            <a href={SEO.repo} target="_blank" rel="noopener noreferrer">Source code on GitHub <FiArrowUpRight /></a>
+            <Link to="/about">How the model evolved <FiArrowRight /></Link>
+          </p>
+        </div>
+        <div className="faqs__list">
+          {SEO.faq.map(([q, a], i) => (
+            <motion.div key={q} className="faq__item" initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE, delay: Math.min(i, 4) * 0.04 }}>
+              <h3>{q}</h3>
+              <p>{a}</p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

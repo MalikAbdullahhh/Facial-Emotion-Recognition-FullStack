@@ -7,7 +7,7 @@ import { useDocTitle, useUser } from '../lib/hooks';
 import PointFace from '../components/fx/PointFace';
 import { EASE, Magnetic, scrollToEl } from '../components/fx';
 import { homeFor } from '../components/layout';
-import { Closing, Compare, DemoSection, Product, SCORES, Strip, Uses, Wheel, WORDS } from '../components/landing/sections';
+import { Closing, Compare, DemoSection, Faq, Product, SCORES, Strip, Uses, Wheel, WORDS } from '../components/landing/sections';
 import './Home.css';
 
 const ORDER = ['happy', 'surprised', 'neutral', 'sad', 'angry', 'fear', 'disgust'];
@@ -121,17 +121,17 @@ function Hero({ user }) {
 
       <motion.div className="container hero__inner" style={reduce ? undefined : { y: copyY }}>
         <div className="hero__copy">
-          <motion.p className="hero__eyebrow" {...fade(base * 0.3 + 0.1)}>
-            <span className="dot dot-live" /> On-device expression AI
-          </motion.p>
-          <h1 className="hero__title" aria-label={`Read every ${WORDS[emo]}.`}>
+          <motion.h1 className="hero__eyebrow" {...fade(base * 0.3 + 0.1)}>
+            <span className="dot dot-live" /> Facial emotion recognition
+          </motion.h1>
+          <p className="hero__title" aria-label={`Read every ${WORDS[emo]}.`}>
             <span className="hero__line" aria-hidden="true"><TypeLine text="Read every" start={650} enabled={first} onDone={() => setTyped(true)} /></span>
             <span className="hero__line hero__line--word" aria-hidden="true" style={{ color: meta.dark }}>
               <TypeWord word={`${WORDS[emo]}.`} ready={typed} />
             </span>
-          </h1>
+          </p>
           <motion.p className="hero__lead" {...fade(base * 1.2 + 0.3)}>
-            FER reads seven facial expressions from your camera or photos — live, in the browser. Not a single frame is uploaded.
+            FER is a facial emotion recognition web app that reads seven expressions from your camera or photos — live, in the browser. Not a single frame is uploaded.
           </motion.p>
           <motion.div className="hero__ctas" {...fade(base * 1.35 + 0.4)}>
             <Magnetic>
@@ -192,6 +192,7 @@ export default function Home() {
       <DemoSection />
       <Product more={{ to: '/product', label: 'See everything in the product' }} />
       <Uses />
+      <Faq />
       <Closing user={user} />
     </div>
   );
